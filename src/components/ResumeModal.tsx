@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Download, ExternalLink, FileText, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
-export const RESUME_URL = '/Ajay_Borse_Resume.pdf';
-export const RESUME_FILENAME = 'Ajay_Borse_Resume.pdf';
+export const RESUME_URL = PROFILE.resumeUrl;
+export const RESUME_FILENAME = PROFILE.resumeFilename;
 
 interface ResumeModalProps {
   open: boolean;
@@ -39,29 +39,29 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#0B0D12]/45 p-3 sm:p-6 backdrop-blur-xs"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 14 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#0b0b0f]/95 shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+            className="flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#E4E4DD] bg-[#FAFAF7] product-shadow-lg"
           >
-            {/* Modal Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3 sm:px-6 sm:py-4">
+            {/* Header */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4DD] bg-white px-4 py-3 sm:px-6 sm:py-4">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 text-indigo-300">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#2F4BFF]/20 bg-[#2F4BFF]/10 text-[#2F4BFF]">
                   <FileText size={17} />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="truncate font-outfit text-sm sm:text-base font-semibold text-white">
+                  <h3 className="truncate font-display text-sm sm:text-base font-semibold text-[#0B0D12]">
                     {PROFILE.name} — Resume
                   </h3>
-                  <p className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                  <p className="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-[#687080]">
                     Java Full Stack Developer · PDF · 1 Page
                   </p>
                 </div>
@@ -72,7 +72,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   href={RESUME_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.1] hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4DD] bg-[#FAFAF7] px-3 py-1.5 text-xs font-medium text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
                 >
                   <ExternalLink size={13} />
                   <span className="hidden sm:inline">Open Tab</span>
@@ -80,7 +80,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <a
                   href={RESUME_URL}
                   download={RESUME_FILENAME}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black transition-transform hover:scale-[1.03]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B0D12] px-3.5 py-1.5 text-xs font-medium text-[#FAFAF7] transition-colors hover:bg-[#2F4BFF]"
                 >
                   <Download size={13} />
                   <span>Download</span>
@@ -89,15 +89,15 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume preview"
-                  className="ml-0.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-400 transition-colors hover:bg-white/[0.12] hover:text-white cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E4DD] bg-[#FAFAF7] text-[#424856] transition-colors hover:border-[#0B0D12] hover:text-[#0B0D12] cursor-pointer"
                 >
                   <X size={16} />
                 </button>
               </div>
             </div>
 
-            {/* Embedded PDF Viewer */}
-            <div className="relative flex-1 bg-zinc-900">
+            {/* PDF Frame */}
+            <div className="relative flex-1 bg-[#F2F2EC]">
               <iframe
                 src={`${RESUME_URL}#view=FitH`}
                 title="Ajay Borse Resume PDF"
@@ -105,15 +105,15 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               />
             </div>
 
-            {/* Bottom mobile helper strip */}
-            <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#09090c] px-4 py-2.5 sm:px-6 text-[11px] text-zinc-400">
+            {/* Footer fallback */}
+            <div className="flex items-center justify-between gap-3 border-t border-[#E4E4DD] bg-white px-4 py-2.5 sm:px-6 text-[11px] text-[#687080]">
               <span className="truncate font-mono text-[10px] uppercase tracking-wider">
                 {RESUME_FILENAME}
               </span>
               <a
                 href={RESUME_URL}
                 download={RESUME_FILENAME}
-                className="shrink-0 font-medium text-indigo-400 hover:text-indigo-300"
+                className="shrink-0 font-medium text-[#2F4BFF] hover:underline"
               >
                 Having trouble viewing? Download PDF →
               </a>

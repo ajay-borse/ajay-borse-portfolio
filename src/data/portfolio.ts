@@ -4,7 +4,7 @@ export const PROFILE = {
   lastName: 'Borse',
   roleShort: 'Full-Stack Developer',
   tagline:
-    'Full-Stack Developer | Java | Spring Boot | React.js | Node.js | Python | PostgreSQL | Exploring AI/ML & Generative AI',
+    'Full-Stack Developer · Java · Spring Boot · React · TypeScript · Node.js · Python · PostgreSQL · Machine Learning & Generative AI',
   email: 'borseajay266@gmail.com',
   phone: '+91 7972944722',
   phoneHref: 'tel:+917972944722',
@@ -15,155 +15,73 @@ export const PROFILE = {
     github: 'https://github.com/ajay-borse',
     substack: 'https://substack.com/@ajayborse',
   },
+  resumeUrl: '/Ajay_Borse_Resume.pdf',
+  resumeFilename: 'Ajay_Borse_Resume.pdf',
+  portraitUrl: '/images/ajay-portrait.png',
   aboutNarrative:
-    "I am a Full-Stack Developer driven by curiosity and clean engineering. From architecting secure REST APIs in Java Spring Boot, Node.js, and Django to crafting responsive interfaces in React.js and TypeScript, I build software that solves real-world problems. Currently pursuing my MCA at MIT World Peace University, Pune, I love turning complex workflows into reliable, scalable systems — while actively exploring Data Structures, System Design, Machine Learning, and Generative AI.",
+    'I am a Full-Stack Developer driven by curiosity and clean engineering. From architecting secure REST APIs in Java Spring Boot, Node.js, and Django to crafting responsive interfaces in React.js and TypeScript, I build software that solves real-world problems. Currently pursuing my MCA at MIT World Peace University, Pune, I love turning complex workflows into reliable, scalable systems — while actively exploring Data Structures, System Design, Machine Learning, and Generative AI.',
   aboutShort:
-    'Passionate Full-Stack Developer pursuing MCA at MIT-WPU, Pune. Focused on scalable backend engineering, modern React interfaces, and applied AI.',
+    'Full-Stack Developer pursuing MCA at MIT-WPU, Pune. Focused on scalable backend engineering, modern React interfaces, and applied AI.',
 };
 
-export interface JournalEntry {
-  pageNum: string;
-  dateLabel: string;
-  tag: string;
-  title: string;
-  subtitle: string;
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  location: string;
+  role: string;
+  organization: string;
+  type: string;
+  summary: string;
   bullets: string[];
-  stickyNote?: {
-    metric: string;
+  metric?: {
+    value: string;
     label: string;
-    rotation: string;
   };
-  handwriting: string;
-  highlight?: string;
-  techChipList?: string[];
-  footerNote: string;
 }
 
-export const JOURNAL_PAGES: JournalEntry[] = [
+export const EXPERIENCE: ExperienceItem[] = [
   {
-    pageNum: '01',
-    dateLabel: 'AUG 2026 – DEC 2026 · NASHIK (HYBRID)',
-    tag: 'INTERNSHIP',
-    title: 'Software Engineer Intern',
-    subtitle: 'Kantex Technologies',
-    highlight: 'Expense Voucher Management System',
+    id: 'kantex-intern',
+    period: 'Aug 2026 – Dec 2026',
+    location: 'Nashik (Hybrid)',
+    role: 'Software Engineer Intern',
+    organization: 'Kantex Technologies',
+    type: 'Internship',
+    summary:
+      'Engineered the Expense Voucher Management System — digitizing employee expense creation, approval, and tracking with secure role-based workflows.',
     bullets: [
       'Built full-stack modules using Node.js, Express.js, React.js, Tailwind CSS, and PostgreSQL.',
-      'Digitized employee expense creation, approval, and tracking with role-based CRUD workflows.',
-      'Engineered responsive, accessible frontend screens tailored to multi-role enterprise teams.',
+      'Secured RESTful APIs with JWT authentication, strict RBAC guards, Prisma ORM schemas, digital signature uploads, and immutable audit trail logging.',
+      'Authored 62 automated backend tests validating auth flows, permissions, edge cases, and CRUD operations with a 100% pass rate.',
+      'Improved responsive frontend screens and accessibility across desktop and mobile viewports.',
     ],
-    stickyNote: {
-      metric: '62 / 62',
-      label: 'Automated Backend Tests Passed (100%)',
-      rotation: '-rotate-3',
+    metric: {
+      value: '62 / 62',
+      label: 'Backend tests passing (100%)',
     },
-    handwriting: 'Shipping reliable workflows beats flashy shortcuts every single time.',
-    footerNote: 'Kantex Technologies · Engineering Log',
   },
   {
-    pageNum: '02',
-    dateLabel: 'BACKEND & SECURITY NOTES',
-    tag: 'ARCHITECTURE',
-    title: 'Auth, RBAC & Auditability',
-    subtitle: 'Production API Craft',
-    highlight: 'Zero-Trust Access Control',
+    id: 'mit-wpu-placement',
+    period: 'Nov 2025 – Aug 2026',
+    location: 'Pune',
+    role: 'Placement Cell Member',
+    organization: 'MIT-WPU Placement Cell, Alumni & IR',
+    type: 'Campus Role',
+    summary:
+      'Served as the key communication bridge between students and the Placement Cell team during recruitment drives.',
     bullets: [
-      'Designed secure RESTful APIs protected with JWT authentication and strict RBAC guards.',
-      'Modeled relational PostgreSQL schemas cleanly using Prisma ORM for traceable mutations.',
-      'Integrated digital signature uploads and immutable audit trail logging across approvals.',
-    ],
-    handwriting: 'Every state change leaves a verifiable trail.',
-    footerNote: 'API Design · Security & Integrity',
-  },
-  {
-    pageNum: '03',
-    dateLabel: 'QUALITY & COLLABORATION',
-    tag: 'TESTING',
-    title: 'Automated Verification',
-    subtitle: 'Engineering Discipline',
-    highlight: '100% Backend Test Pass Rate',
-    bullets: [
-      'Authored 62 automated backend tests validating auth flows, permissions, edge cases & CRUD.',
-      'Refined frontend responsiveness and accessibility across desktop and mobile viewports.',
-      'Maintained clean, modular codebases ready for collaborative iteration and code reviews.',
-    ],
-    stickyNote: {
-      metric: 'RBAC',
-      label: 'Role-Gated CRUD + Audit Trail',
-      rotation: 'rotate-2',
-    },
-    handwriting: 'Tests turn late-night deploys into calm mornings.',
-    footerNote: 'Reliability · Accessibility · Craft',
-  },
-  {
-    pageNum: '04',
-    dateLabel: 'NOV 2025 – AUG 2026 · PUNE',
-    tag: 'CAMPUS ROLE',
-    title: 'Placement Cell Member',
-    subtitle: 'MIT-WPU Placement Cell, Alumni & IR',
-    highlight: 'Bridging Students & Industry',
-    bullets: [
-      'Acted as the key communication link between students and the Placement Cell team.',
       'Broadcast placement updates, internship opportunities, and recruitment schedules accurately.',
-      'Assisted with campus recruitment coordination and active student engagement initiatives.',
+      'Assisted with campus recruitment coordination and student engagement initiatives.',
     ],
-    handwriting: 'Clear communication scales trust faster than anything else.',
-    footerNote: 'MIT World Peace University · Leadership',
-  },
-  {
-    pageNum: '05',
-    dateLabel: '2022 – 2027 · ACADEMICS',
-    tag: 'MILESTONES',
-    title: 'Academic Journey & Wins',
-    subtitle: 'MIT-WPU Pune & NMU',
-    highlight: 'Inter-Dept Ideathon Winner (2025)',
-    bullets: [
-      'MCA at MIT-WPU, Pune (Jul 2025 – Jun 2027) · Grade A · Serving as Class Representative (CR).',
-      'BCA at North Maharashtra University (Jun 2022 – May 2025) · CGPA 7.60.',
-      'Finalist at Inter-College Hackathon, CMCS College Nashik (2024) & community clean-up drives.',
-    ],
-    stickyNote: {
-      metric: 'Grade A',
-      label: 'MCA · MIT-WPU · CR & Winner',
-      rotation: '-rotate-2',
-    },
-    handwriting: 'Curious student first, dependable builder always.',
-    footerNote: 'Honors · Leadership · Community',
-  },
-  {
-    pageNum: '06',
-    dateLabel: 'TOOLBOX & PRINCIPLES',
-    tag: 'INDEX CARD',
-    title: 'Core Engineering Stack',
-    subtitle: 'Languages, Frameworks & Data',
-    bullets: [
-      'Strong focus on clean architecture, DSA problem solving, DBMS fundamentals, and OOP.',
-      'Actively building at the intersection of Full-Stack engineering, Cloud & Generative AI.',
-    ],
-    techChipList: [
-      'Java',
-      'Spring Boot',
-      'Python',
-      'Django',
-      'JavaScript',
-      'TypeScript',
-      'React.js',
-      'Tailwind CSS',
-      'Node.js',
-      'Express.js',
-      'REST APIs',
-      'PostgreSQL',
-      'MySQL',
-      'MongoDB',
-      'Prisma ORM',
-      'JWT Auth',
-      'Git & GitHub',
-      'Postman',
-    ],
-    handwriting: 'Simple systems that scale cleanly.',
-    footerNote: 'End of Field Journal · Ready to Ship',
   },
 ];
+
+export interface WorkflowStep {
+  id: string;
+  title: string;
+  detail: string;
+  tag: string;
+}
 
 export interface ProjectItem {
   id: string;
@@ -171,15 +89,18 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   duration: string;
-  accent: string;
-  accentSoft: string;
-  gradientBg: string;
+  accent: '#2F4BFF' | '#7C3AED';
   description: string;
   highlights: string[];
   tech: string[];
   liveUrl?: string;
   githubUrl: string;
   previewType: 'voucher' | 'stockmind' | 'dairy';
+  metricBadge: {
+    value: string;
+    label: string;
+  };
+  workflowSteps: WorkflowStep[];
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -189,9 +110,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Expense Voucher Management System',
     subtitle: 'Enterprise Approval & Audit Platform',
     duration: 'Aug 2026 – Nov 2026',
-    accent: '#4f46e5',
-    accentSoft: 'rgba(79, 70, 229, 0.16)',
-    gradientBg: 'from-[#171936] via-[#101225] to-[#0a0b14]',
+    accent: '#2F4BFF',
     description:
       'A full-stack platform built to digitize and streamline employee expense creation, role-based approval workflows, digital signature verification, and complete financial audit tracking.',
     highlights: [
@@ -203,6 +122,36 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma ORM'],
     githubUrl: 'https://github.com/ajay-borse',
     previewType: 'voucher',
+    metricBadge: {
+      value: '62 / 62',
+      label: 'Automated Tests Passed',
+    },
+    workflowSteps: [
+      {
+        id: 'ev-ui',
+        title: 'Expense UI',
+        detail: 'React + Tailwind multi-role screens',
+        tag: 'CLIENT',
+      },
+      {
+        id: 'ev-auth',
+        title: 'JWT & RBAC API',
+        detail: 'Node.js & Express route guards',
+        tag: 'AUTH',
+      },
+      {
+        id: 'ev-sign',
+        title: 'Sign-off & Audit',
+        detail: 'Digital signatures + mutation trail',
+        tag: 'WORKFLOW',
+      },
+      {
+        id: 'ev-db',
+        title: 'PostgreSQL',
+        detail: 'Prisma ORM · 62/62 tests passing',
+        tag: 'DATA',
+      },
+    ],
   },
   {
     id: 'stockmind-ai',
@@ -210,9 +159,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'StockMind AI',
     subtitle: 'AI Stock Prediction & Portfolio Manager',
     duration: 'Aug 2026 – Sep 2026',
-    accent: '#10B981',
-    accentSoft: 'rgba(16, 185, 129, 0.16)',
-    gradientBg: 'from-[#0c251d] via-[#081914] to-[#060c0a]',
+    accent: '#7C3AED',
     description:
       'A fintech intelligence platform combining historical market analysis, next-day price-direction machine learning predictions, and unified portfolio, watchlist, and transaction management.',
     highlights: [
@@ -225,6 +172,36 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://stock-predictor-o486.vercel.app/login',
     githubUrl: 'https://github.com/ajay-borse',
     previewType: 'stockmind',
+    metricBadge: {
+      value: '~74%',
+      label: 'Evaluated Dataset Accuracy',
+    },
+    workflowSteps: [
+      {
+        id: 'sm-data',
+        title: '10-Day History',
+        detail: 'Historical market price sequence',
+        tag: 'INPUT',
+      },
+      {
+        id: 'sm-ml',
+        title: 'ML Direction Model',
+        detail: 'Next-day prediction (~74% acc.)',
+        tag: 'MODEL',
+      },
+      {
+        id: 'sm-api',
+        title: 'Django REST API',
+        detail: 'JWT-secured backend on Render',
+        tag: 'API',
+      },
+      {
+        id: 'sm-ui',
+        title: 'Portfolio & DB',
+        detail: 'Watchlists, txns · PostgreSQL + Vercel',
+        tag: 'APP',
+      },
+    ],
   },
   {
     id: 'dairy-erp',
@@ -232,9 +209,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Dairy ERP System',
     subtitle: 'Operations, Billing & Inventory Suite',
     duration: 'Jan 2026 – Apr 2026',
-    accent: '#E11D48',
-    accentSoft: 'rgba(225, 29, 72, 0.16)',
-    gradientBg: 'from-[#2a0f18] via-[#190a10] to-[#0d070a]',
+    accent: '#2F4BFF',
     description:
       'An end-to-end ERP solution engineered to manage daily dairy operations — unifying milk collection logs, customer accounts, automated billing cycles, inventory control, and reporting.',
     highlights: [
@@ -247,6 +222,36 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://dairy-erp-alpha.vercel.app/',
     githubUrl: 'https://github.com/ajay-borse',
     previewType: 'dairy',
+    metricBadge: {
+      value: 'End-to-End',
+      label: 'Collection · Billing · Inventory',
+    },
+    workflowSteps: [
+      {
+        id: 'de-entry',
+        title: 'Collection & Ledger',
+        detail: 'Daily logs & customer accounts',
+        tag: 'INPUT',
+      },
+      {
+        id: 'de-api',
+        title: 'Spring Boot API',
+        detail: 'Java REST services layer',
+        tag: 'SERVICE',
+      },
+      {
+        id: 'de-bill',
+        title: 'Billing & Inventory',
+        detail: 'Automated cycles & stock tracking',
+        tag: 'LOGIC',
+      },
+      {
+        id: 'de-db',
+        title: 'PostgreSQL Reports',
+        detail: 'Persistent operational reports',
+        tag: 'DATA',
+      },
+    ],
   },
 ];
 
@@ -256,60 +261,56 @@ export interface TechNode {
   id: string;
   label: string;
   column: TechColumnKey;
-  row: number; // 0-indexed vertical order inside column
-  color: string;
+  row: number;
   shortIcon: string;
-  // Stage 1 ellipse offset in percentage around (50, 50)
-  orbitX: number;
-  orbitY: number;
+  projectIds: string[];
 }
 
 export const TECH_COLUMNS: { key: TechColumnKey; label: string; x: number }[] = [
-  { key: 'frontend', label: 'FRONTEND & UI', x: 14 },
-  { key: 'languages', label: 'LANGUAGES', x: 32 },
-  { key: 'backend', label: 'CORE & BACKEND', x: 50 },
-  { key: 'storage', label: 'DATA & ORM', x: 68 },
-  { key: 'tools', label: 'TOOLS & AI', x: 86 },
+  { key: 'frontend', label: 'Frontend & UI', x: 11 },
+  { key: 'languages', label: 'Languages', x: 30.5 },
+  { key: 'backend', label: 'Backend', x: 50 },
+  { key: 'storage', label: 'Data & ORM', x: 69.5 },
+  { key: 'tools', label: 'Security & AI', x: 89 },
 ];
 
 export const TECH_NODES: TechNode[] = [
-  // Frontend & UI (x: 14%)
-  { id: 'react', label: 'React.js', column: 'frontend', row: 0, color: '#61dafb', shortIcon: 'Re', orbitX: 20, orbitY: 28 },
-  { id: 'tailwind', label: 'Tailwind CSS', column: 'frontend', row: 1, color: '#38bdf8', shortIcon: 'Tw', orbitX: 12, orbitY: 46 },
-  { id: 'htmlcss', label: 'HTML / CSS', column: 'frontend', row: 2, color: '#fb923c', shortIcon: '</>', orbitX: 16, orbitY: 68 },
-  { id: 'ts', label: 'TypeScript', column: 'frontend', row: 3, color: '#3b82f6', shortIcon: 'TS', orbitX: 28, orbitY: 80 },
+  // Frontend & UI
+  { id: 'react', label: 'React.js', column: 'frontend', row: 0, shortIcon: 'Re', projectIds: ['expense-voucher'] },
+  { id: 'tailwind', label: 'Tailwind CSS', column: 'frontend', row: 1, shortIcon: 'Tw', projectIds: ['expense-voucher'] },
+  { id: 'ts', label: 'TypeScript', column: 'frontend', row: 2, shortIcon: 'TS', projectIds: ['dairy-erp'] },
+  { id: 'vite', label: 'Vite', column: 'frontend', row: 3, shortIcon: 'Vt', projectIds: ['expense-voucher'] },
 
-  // Languages (x: 32%)
-  { id: 'java', label: 'Java', column: 'languages', row: 0, color: '#f97316', shortIcon: 'Jv', orbitX: 34, orbitY: 20 },
-  { id: 'python', label: 'Python', column: 'languages', row: 1, color: '#facc15', shortIcon: 'Py', orbitX: 28, orbitY: 36 },
-  { id: 'js', label: 'JavaScript', column: 'languages', row: 2, color: '#eab308', shortIcon: 'JS', orbitX: 38, orbitY: 72 },
-  { id: 'sql', label: 'SQL', column: 'languages', row: 3, color: '#60a5fa', shortIcon: 'SQ', orbitX: 44, orbitY: 86 },
+  // Languages
+  { id: 'java', label: 'Java', column: 'languages', row: 0, shortIcon: 'Jv', projectIds: ['dairy-erp'] },
+  { id: 'python', label: 'Python', column: 'languages', row: 1, shortIcon: 'Py', projectIds: ['stockmind-ai'] },
+  { id: 'js', label: 'JavaScript', column: 'languages', row: 2, shortIcon: 'JS', projectIds: ['stockmind-ai', 'expense-voucher'] },
+  { id: 'sql', label: 'SQL', column: 'languages', row: 3, shortIcon: 'SQ', projectIds: ['expense-voucher', 'stockmind-ai', 'dairy-erp'] },
 
-  // Core & Backend (x: 50%)
-  { id: 'springboot', label: 'Spring Boot', column: 'backend', row: 0, color: '#22c55e', shortIcon: 'SB', orbitX: 50, orbitY: 16 },
-  { id: 'node', label: 'Node.js', column: 'backend', row: 1, color: '#4ade80', shortIcon: 'Nd', orbitX: 48, orbitY: 32 },
-  { id: 'express', label: 'Express.js', column: 'backend', row: 2, color: '#e4e4e7', shortIcon: 'Ex', orbitX: 54, orbitY: 66 },
-  { id: 'django', label: 'Django', column: 'backend', row: 3, color: '#10b981', shortIcon: 'Dj', orbitX: 59, orbitY: 82 },
+  // Backend
+  { id: 'springboot', label: 'Spring Boot', column: 'backend', row: 0, shortIcon: 'SB', projectIds: ['dairy-erp'] },
+  { id: 'node', label: 'Node.js', column: 'backend', row: 1, shortIcon: 'Nd', projectIds: ['expense-voucher'] },
+  { id: 'express', label: 'Express.js', column: 'backend', row: 2, shortIcon: 'Ex', projectIds: ['expense-voucher'] },
+  { id: 'django', label: 'Django', column: 'backend', row: 3, shortIcon: 'Dj', projectIds: ['stockmind-ai'] },
 
-  // Data & ORM (x: 68%)
-  { id: 'postgres', label: 'PostgreSQL', column: 'storage', row: 0, color: '#60a5fa', shortIcon: 'Pg', orbitX: 66, orbitY: 22 },
-  { id: 'mysql', label: 'MySQL', column: 'storage', row: 1, color: '#38bdf8', shortIcon: 'My', orbitX: 74, orbitY: 36 },
-  { id: 'mongo', label: 'MongoDB', column: 'storage', row: 2, color: '#22c55e', shortIcon: 'Mg', orbitX: 72, orbitY: 70 },
-  { id: 'prisma', label: 'Prisma ORM', column: 'storage', row: 3, color: '#c4b5fd', shortIcon: 'Pr', orbitX: 66, orbitY: 84 },
+  // Data & ORM
+  { id: 'postgres', label: 'PostgreSQL', column: 'storage', row: 0, shortIcon: 'Pg', projectIds: ['expense-voucher', 'stockmind-ai', 'dairy-erp'] },
+  { id: 'prisma', label: 'Prisma ORM', column: 'storage', row: 1, shortIcon: 'Pr', projectIds: ['expense-voucher'] },
+  { id: 'mysql', label: 'MySQL', column: 'storage', row: 2, shortIcon: 'My', projectIds: [] },
+  { id: 'mongo', label: 'MongoDB', column: 'storage', row: 3, shortIcon: 'Mg', projectIds: [] },
 
-  // Tools & AI (x: 86%)
-  { id: 'jwt', label: 'JWT & REST', column: 'tools', row: 0, color: '#f472b6', shortIcon: 'JW', orbitX: 82, orbitY: 26 },
-  { id: 'git', label: 'Git & GitHub', column: 'tools', row: 1, color: '#f87171', shortIcon: 'Gt', orbitX: 88, orbitY: 44 },
-  { id: 'postman', label: 'Postman', column: 'tools', row: 2, color: '#fb923c', shortIcon: 'Pm', orbitX: 85, orbitY: 64 },
-  { id: 'genai', label: 'AI / GenAI', column: 'tools', row: 3, color: '#a78bfa', shortIcon: 'AI', orbitX: 78, orbitY: 78 },
+  // Security, Tools & AI
+  { id: 'jwt', label: 'JWT & RBAC', column: 'tools', row: 0, shortIcon: 'JW', projectIds: ['expense-voucher', 'stockmind-ai'] },
+  { id: 'rest', label: 'REST APIs', column: 'tools', row: 1, shortIcon: 'AP', projectIds: ['expense-voucher', 'stockmind-ai', 'dairy-erp'] },
+  { id: 'ml', label: 'Machine Learning', column: 'tools', row: 2, shortIcon: 'ML', projectIds: ['stockmind-ai'] },
+  { id: 'genai', label: 'Generative AI', column: 'tools', row: 3, shortIcon: 'AI', projectIds: [] },
 ];
 
 export const TECH_CONNECTIONS: [string, string][] = [
-  ['react', 'java'],
   ['react', 'js'],
-  ['tailwind', 'js'],
-  ['htmlcss', 'js'],
-  ['ts', 'js'],
+  ['tailwind', 'react'],
+  ['vite', 'react'],
+  ['ts', 'java'],
   ['ts', 'sql'],
   ['java', 'springboot'],
   ['python', 'django'],
@@ -318,19 +319,26 @@ export const TECH_CONNECTIONS: [string, string][] = [
   ['sql', 'springboot'],
   ['sql', 'django'],
   ['springboot', 'postgres'],
-  ['springboot', 'mysql'],
+  ['springboot', 'rest'],
   ['node', 'postgres'],
-  ['node', 'mongo'],
+  ['node', 'express'],
   ['express', 'prisma'],
   ['django', 'postgres'],
+  ['django', 'ml'],
   ['postgres', 'jwt'],
-  ['postgres', 'genai'],
-  ['mysql', 'git'],
-  ['mongo', 'postman'],
+  ['postgres', 'rest'],
   ['prisma', 'jwt'],
-  ['jwt', 'git'],
-  ['git', 'postman'],
-  ['postman', 'genai'],
+  ['ml', 'genai'],
+];
+
+export const EXTRA_TOOLS = [
+  'VS Code',
+  'IntelliJ IDEA',
+  'Git & GitHub',
+  'Postman',
+  'HTML / CSS',
+  'Data Structures',
+  'System Design',
 ];
 
 export const EDUCATION = [
@@ -339,7 +347,6 @@ export const EDUCATION = [
     institution: 'MIT World Peace University, Pune',
     duration: 'July 2025 – June 2027',
     score: 'Grade: A',
-    accent: '#58a6ff',
     highlights: [
       'Currently pursuing MCA in Computer Science.',
       'Class Representative (CR).',
@@ -352,7 +359,6 @@ export const EDUCATION = [
     institution: 'North Maharashtra University',
     duration: 'June 2022 – May 2025',
     score: 'CGPA: 7.60',
-    accent: '#818cf8',
     highlights: [
       'Finalist – Inter-College Hackathon, CMCS College, Nashik (2024).',
       'Participated in community initiatives and organized clean-up drives.',
@@ -392,19 +398,51 @@ export const ACHIEVEMENTS = [
   {
     title: 'Winner – Inter-Department Ideathon',
     meta: 'MIT-WPU · 2025',
+    tag: 'Award',
   },
   {
     title: 'Finalist – Inter-College Hackathon',
     meta: 'CMCS College, Nashik · 2024',
+    tag: 'Hackathon',
   },
   {
     title: 'Class Representative (CR)',
     meta: 'MCA · MIT-WPU',
+    tag: 'Leadership',
   },
   {
     title: 'Software Engineering Internship',
     meta: 'Kantex Technologies · Completed',
+    tag: 'Experience',
   },
+];
+
+export interface TimelineEntry {
+  id: string;
+  category: 'Certification' | 'Achievement';
+  title: string;
+  subtitle: string;
+  tag: string;
+  accent: '#2F4BFF' | '#7C3AED';
+}
+
+export const TIMELINE_ENTRIES: TimelineEntry[] = [
+  ...ACHIEVEMENTS.map((a, idx) => ({
+    id: `ach-${idx}`,
+    category: 'Achievement' as const,
+    title: a.title,
+    subtitle: a.meta,
+    tag: a.tag,
+    accent: (idx % 2 === 0 ? '#2F4BFF' : '#7C3AED') as '#2F4BFF' | '#7C3AED',
+  })),
+  ...CERTIFICATIONS.map((c, idx) => ({
+    id: `cert-${idx}`,
+    category: 'Certification' as const,
+    title: c.title,
+    subtitle: c.issuer,
+    tag: c.tag,
+    accent: (idx % 2 === 0 ? '#7C3AED' : '#2F4BFF') as '#2F4BFF' | '#7C3AED',
+  })),
 ];
 
 export const INTERESTS = [
@@ -417,5 +455,3 @@ export const INTERESTS = [
   'System Design',
   'Cloud Technologies',
 ];
-
-export const EXTRA_TOOLS = ['VS Code', 'IntelliJ IDEA', 'Vite', 'Prisma ORM', 'JWT Auth', 'Git & GitHub', 'Postman'];
